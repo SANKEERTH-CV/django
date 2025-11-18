@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to Odd or Even!</h1>
+    <p class="lead">A simple game to test your luck.</p>
+    <hr class="my-4">
+    <p>You can play the game only after you log in.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'login' %}" role="button">Login to Play</a>
+</div>
+{% endblock %}

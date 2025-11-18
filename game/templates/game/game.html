@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<h1>Hand Cricket</h1>
+
+<div id="toss-section">
+    <h2>Toss Time!</h2>
+    <p>Enter a number (1-6) and choose Odd or Even.</p>
+    <div>
+        <input type="number" id="toss-input" min="1" max="6">
+        <button id="odd-button">Odd</button>
+        <button id="even-button">Even</button>
+    </div>
+</div>
+
+<div id="choice-section" style="display: none;">
+    <h2 id="toss-result"></h2>
+    <p>What will you do?</p>
+    <div>
+        <button id="bat-button">Bat</button>
+        <button id="bowl-button">Bowl</button>
+    </div>
+</div>
+
+<div id="game-section" style="display: none;">
+    <h2 id="innings-title"></h2>
+    <div id="scores">
+        <p><strong>Your Score:</strong> <span id="player-score">0</span></p>
+        <p><strong>Computer Score:</strong> <span id="computer-score">0</span></p>
+    </div>
+    <div id="game-play">
+        <p>Your move (0-6):</p>
+        <input type="number" id="player-input" min="0" max="6">
+        <button id="play-button">Play</button>
+    </div>
+    <p id="target" style="display: none;">Target: <span id="target-score"></span></p>
+    <p id="game-message"></p>
+</div>
+<script src="{% static 'script.js' %}"></script>
+{% endblock %}
