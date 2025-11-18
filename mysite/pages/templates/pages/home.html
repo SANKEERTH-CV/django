@@ -1,5 +1,15 @@
 {% extends 'base.html' %}
 
+{% block title %}Welcome to Hand Cricket{% endblock %}
+
 {% block content %}
-<h1>Welcome to the Odd or Even Game!</h1>
+<div class="container text-center mt-5">
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title">Welcome to Hand Cricket!</h1>
+            <p class="card-text">A simple, fun game to test your luck and strategy.</p>
+            <a href="{% url 'game' %}" class="btn btn-primary btn-lg">Play Now</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

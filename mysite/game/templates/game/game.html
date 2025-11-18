@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hand Cricket{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title">Hand Cricket</h1>
+            <p>Welcome, {{ user.username }}!</p>
+
+            <div id="toss-section">
+                <h2>Toss Time!</h2>
+                <p>Choose a number (0-6) and select "Odd" or "Even".</p>
+                <div>
+                    <input type="number" id="toss-input" min="0" max="6">
+                    <button class="btn btn-secondary" id="odd-button">Odd</button>
+                    <button class="btn btn-secondary" id="even-button">Even</button>
+                </div>
+                <p id="toss-result" class="mt-3"></p>
+            </div>
+
+            <div id="choice-section" style="display: none;">
+                <h2>You won the toss!</h2>
+                <p>What do you want to do?</p>
+                <button class="btn btn-primary" id="bat-button">Bat</button>
+                <button class="btn btn-primary" id="bowl-button">Bowl</button>
+            </div>
+
+            <div id="game-board" style="display: none;">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div id="player-section">
+                            <h2 id="player-heading">Your Turn</h2>
+                            <div id="player-choices">
+                                <button class="btn btn-primary choice" data-value="0">0</button>
+                                <button class="btn btn-primary choice" data-value="1">1</button>
+                                <button class="btn btn-primary choice" data-value="2">2</button>
+                                <button class="btn btn-primary choice" data-value="3">3</button>
+                                <button class="btn btn-primary choice" data-value="4">4</button>
+                                <button class="btn btn-primary choice" data-value="5">5</button>
+                                <button class="btn btn-primary choice" data-value="6">6</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div id="computer-section">
+                            <h2>Computer's Choice</h2>
+                            <p id="computer-choice">?</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="game-result" class="mt-4 score-display">
+                    <h2>Result</h2>
+                    <p id="result-message"></p>
+                    <p>Your Score: <span id="player-score">0</span></p>
+                    <p>Computer Score: <span id="computer-score">0</span></p>
+                    <p>Target: <span id="target">-</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/game.js' %}"></script>
+{% endblock %}
